@@ -100,10 +100,10 @@ public sealed class RunInputCmdHandler : InputCmdHandler
     public override bool HandleCmdMessage(IEntityManager entManager, ICommonSession? session,
         IFullInputCmdMessage message)
     {
-        if (session?.AttachedEntity is null) return false;
+        if (session?.AttachedEntity is null) return true;
         _inputMoverController.HandleRunChange(session.AttachedEntity.Value, message.SubTick,
             message.State != BoundKeyState.Up);
-        return false;
+        return true;
     }
 }
 
@@ -121,10 +121,10 @@ public sealed class MoverDirInputCmdHandler : InputCmdHandler
     public override bool HandleCmdMessage(IEntityManager entManager, ICommonSession? session,
         IFullInputCmdMessage message)
     {
-        if (session?.AttachedEntity is null) return false;
+        if (session?.AttachedEntity is null) return true;
 
         _inputMoverController.HandleDirChange(session.AttachedEntity.Value, _dir, message.SubTick,
             message.State == BoundKeyState.Down);
-        return false;
+        return true;
     }
 }

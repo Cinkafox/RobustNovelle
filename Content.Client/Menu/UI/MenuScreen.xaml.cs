@@ -95,6 +95,7 @@ public sealed partial class MenuScreen : UIScreen
         _baseClient.StartSinglePlayer();
     }
 
+    [Obsolete]
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);

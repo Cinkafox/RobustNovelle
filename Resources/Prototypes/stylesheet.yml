@@ -3,8 +3,8 @@
   value:
     valueType: Content.StyleSheetify.Client.Font.FontSpecifier
     value:
-      font: 
-      - "/Fonts/Minecraft/minecraft.ttf"
+      font:
+        - "/Fonts/Minecraft/minecraft.ttf"
       size: 12
 
 - type: dynamicValue
@@ -12,8 +12,8 @@
   value:
     valueType: Content.StyleSheetify.Client.Font.FontSpecifier
     value:
-      font: 
-      - "/Fonts/Minecraft/minecraft.ttf"
+      font:
+        - "/Fonts/Minecraft/minecraft.ttf"
       size: 12
 
 - type: dynamicValue
@@ -50,10 +50,10 @@
     value:
       texture: "/Textures/Interface/Novelle/paper_background_book.svg.96dpi.png"
       mode: stretch
-      patchMarginLeft: 25.0
-      patchMarginBottom: 18.0
-      patchMarginRight: 16.0
-      patchMarginTop: 18.0
+      patchMarginLeft: 23.0
+      patchMarginBottom: 15.0
+      patchMarginRight: 14.0
+      patchMarginTop: 16.0
 
 - type: dynamicValue
   id: novelPanelHover
@@ -61,7 +61,7 @@
     parent: novelPanel
     value:
       modulate: "#AAAAAA"
-      
+
 - type: dynamicValue
   id: novelPanelPush
   value:
@@ -78,20 +78,10 @@
       font: notoSansMono12
     "":
       font: notoSansFont12
-      font-color: "#333333"
+      font-color: "#ffffff"
     .windowPanel:
-      panel:
-        valueType: Robust.Client.Graphics.StyleBoxFlat
-        value:
-          backgroundColor: "#F4F4F4"
-          borderColor: "#DDDDDD"
-          borderThickness: 2,2,2,2
-      header:
-        valueType: Robust.Client.Graphics.StyleBoxFlat
-        value:
-          backgroundColor: "#EEEEEE"
-          borderColor: "#CCCCCC"
-          padding: 12,12,12,12
+      panel: novelPanel
+      header: novelPanel
     ContainerButton.button:normal:
       stylebox: novelPanel
     ContainerButton.button:hover:
@@ -113,3 +103,4 @@
       panel: novelPanel
     .menuPanel:
       panel: novelPanel
+      font-color: "#222222"

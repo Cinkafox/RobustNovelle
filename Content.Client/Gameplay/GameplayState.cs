@@ -19,7 +19,6 @@ public sealed partial class GameplayState : State, IMainViewportState
 {
     [Dependency] private IEntitySystemManager _entitySystemManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
-    [Dependency] private IMapManager _mapManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IUserInterfaceManager _uiManager = default!;
@@ -69,7 +68,7 @@ public sealed partial class GameplayState : State, IMainViewportState
         if (args.Viewport is IViewportControl vp)
         {
             var mousePosWorld = vp.PixelToMap(kArgs.PointerLocation.Position);
-            coordinates = _mapManager.TryFindGridAt(mousePosWorld, out var uid, out var grid)
+            coordinates = _mapSystem.TryFindGridAt(mousePosWorld, out var uid, out var grid)
                 ? _mapSystem.MapToGrid(uid, mousePosWorld)
                 : _transformSystem.ToCoordinates(mousePosWorld);
         }

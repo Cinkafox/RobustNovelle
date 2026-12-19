@@ -23,6 +23,10 @@ public sealed class SmartString
     {
     }
 
+    public SmartString() : this(String.Empty, IoCManager.Instance!)
+    {
+    }
+
     public string RawString { get; }
 
     public static implicit operator SmartString(string str)

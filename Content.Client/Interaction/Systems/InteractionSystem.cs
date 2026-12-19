@@ -69,10 +69,10 @@ public sealed class UseInretactionCommand : InputCmdHandler
     public override bool HandleCmdMessage(IEntityManager entManager, ICommonSession? session,
         IFullInputCmdMessage message)
     {
-        if (session?.AttachedEntity is null || message.State != BoundKeyState.Down) return false;
+        if (session?.AttachedEntity is null || message.State != BoundKeyState.Down) return true;
 
         _interactionSystem.HandleUse(session.AttachedEntity.Value);
 
-        return false;
+        return true;
     }
 }
